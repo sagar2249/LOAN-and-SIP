@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance AI Hub</title>
+    <link rel="stylesheet" href="loan.css">
+    <!-- Corrected Chart.js link -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Finance AI Hub</h1>
+        
+        <!-- Grid for Calculators only (2 columns) -->
+        <div class="calculator-grid">
+            <!-- Loan Calculator -->
+            <div class="card">
+                <h2>Loan EMI Calculator</h2>
+                <input type="number" id="loanAmount" placeholder="Loan Amount (₹)">
+                <input type="number" id="loanRate" placeholder="Interest Rate (%)">
+                <input type="number" id="loanTenure" placeholder="Tenure (Years)">
+                <button onclick="updateLoan()">Calculate EMI</button>
+                <div class="result" id="emiResult">Monthly EMI: ₹0</div>
+            </div>
+
+            <!-- SIP Calculator -->
+            <div class="card">
+                <h2>SIP Calculator</h2>
+                <input type="number" id="monthlySip" placeholder="Monthly Investment (₹)">
+                <input type="number" id="sipRate" placeholder="Expected Return (%)">
+                <input type="number" id="sipTenure" placeholder="Tenure (Years)">
+                <button onclick="updateSip()">Calculate Wealth</button>
+                <div class="result" id="sipResult">Future Value: ₹0</div>
+            </div>
+        </div> <!-- End of calculator-grid -->
+
+        <!-- Chatbot UI (Outside the grid to take full width) -->
+        <div id="chatbot-container">
+            <div id="chat-window">
+                <div class="bot-msg">Hello! I'm your Finance AI. Ask me about loans, SIPs, or Indian bank rates!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask: 'Which bank has the best home loan?'">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ensure loan.js is in the same folder as this HTML file -->
+    <script src="loan.js"></script>
+</body>
+</html>
